@@ -1,0 +1,154 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{microtype}
+\definecolor{bookblue}{RGB}{25,55,94}
+\titleformat{\section}{\Large\bfseries\color{bookblue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\linespread{1.15}
+\pagestyle{plain}
+\title{\textbf{BookQuest}\\\large English speaking notes}
+\author{ELBRENSSI REDA \\ ESIAI --- GIIA5 \\ Mobile Development}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\noindent These notes follow the eleven slides in the presentation. Estimated reading time: about 19 to 22 minutes at a steady speaking pace. The actual time depends on pauses and delivery.
+
+\section*{Slide 1 --- Introduction}
+Good morning. Today I am presenting BookQuest, a mobile application for discovering, organizing, and reading books.
+
+The idea is to bring several parts of the reading experience together. A user can look for books, save them in a personal library, download a compatible free edition, and keep track of reading progress.
+
+In this presentation, I will explain what the application does, the technologies behind it, and how the code is organized. I will also describe how information moves through the application, how data is stored, and how the same project targets both Android and iOS.
+
+\section*{Slide 2 --- The project}
+BookQuest is designed around a simple problem: a reader may discover a book in one place, keep a reading list somewhere else, and use another application to read. This project brings those activities into one mobile interface.
+
+The application has three main objectives. The first is discovery: users can search a catalogue and explore different categories. The second is organization: they can save books, choose a reading status, and group books into collections. The third is reading: when a compatible free edition is available, they can download it and read without an internet connection.
+
+The application also records reading activity. That information is used to show progress, reading goals, and rewards. The intention is to help the reader return to a book and follow a reading routine.
+
+BookQuest is built with Flutter. Most of the application is shared between Android and iOS, including the screens and the main application logic. Personal information is stored locally on the device. There is no remote account or cloud synchronization in the current version.
+
+\section*{Slide 3 --- User journey}
+I will now describe the application from the user's point of view.
+
+When the application is opened for the first time, the user creates a local profile. If a profile already exists, the user can select it instead. The profile identifies which library, preferences, and reading activity belong to that person on this installation.
+
+The user can then open Discover and search for a book by title or author. They can also browse categories. When they select a result, the application opens a details screen with the information available from the catalogue.
+
+From there, the user can save the book to the library. It is important to distinguish saving a book from downloading it. Saving a book keeps its catalogue information in the library, but it does not automatically provide the full text.
+
+To read in the application, the user needs a free, compatible electronic publication file, usually called an EPUB file. If such an edition is available, the user can download it and then choose Read offline. The reader provides chapters, bookmarks, and a saved reading position.
+
+Later, the user can return to the library, open the same downloaded edition, and continue reading. The app also uses the recorded reading activity to display goals and statistics.
+
+The reading status is another way to organize the experience. A book can be marked as wanted, currently being read, or completed. Collections offer a separate grouping system: for example, a reader can group books by subject. A book can remain in the library even if a collection is removed.
+
+\section*{Slide 4 --- Technologies}
+The main framework is Flutter, and the programming language is Dart. Flutter provides the tools for building the user interface and running the application on different mobile platforms. The interface is made from widgets, which are building blocks such as screens, buttons, text, and cards. The project also uses Material components and themes for a consistent interface.
+
+To manage shared state, the project uses the Provider package. State is information that can change while the app is running. For example, the list of saved books can change after a user adds a book. A provider keeps that information available to the relevant screens and notifies them when it changes, so the interface can update.
+
+For structured local storage, BookQuest uses SQLite through the sqflite package. SQLite is a database stored on the device, so the application does not need to connect to a separate database server. The project also uses a file storage package to locate a private application directory for downloaded books.
+
+For online features, the application uses a Hypertext Transfer Protocol package, which I will refer to as HTTP. It sends requests to the book catalogues and receives their responses.
+
+Finally, the reader uses archive, Extensible Markup Language, and Hypertext Markup Language libraries. An EPUB file is an archive containing several files. These libraries help the application open the archive, identify its contents, and extract readable text.
+
+These technologies have different responsibilities. Flutter controls what the user sees and touches. Provider keeps changing information available to the interface. SQLite keeps structured information between app launches, and the file system keeps downloaded book files. The network packages handle communication with external sources when a connection is available.
+
+\section*{Slide 5 --- Architecture}
+This diagram presents the main layers of the application and the direction in which an action moves through them.
+
+At the top are the screens and widgets. They display information and receive actions from the user. For example, the book details screen displays a book and contains the button used to save it.
+
+The screen communicates with a provider. The provider holds the current state needed by the interface, such as a list of library entries, whether data is loading, and whether an error occurred. It does not contain the whole database. Instead, it coordinates the action and exposes the result to the screens.
+
+The provider calls a repository. A repository is responsible for accessing and organizing data for a particular feature. For local data, it uses the database. For online book information, it works with services that communicate with the catalogues. The reader also has a service responsible for downloaded files.
+
+A concrete example is saving a book. First, the user presses Save to library on the book details screen. The screen calls the library provider. The provider calls the library repository. The repository saves the book information and the relationship between the book and the active profile in SQLite. After the operation, the provider reloads the library and notifies the interface. The screen can then show that the book is saved.
+
+This separation makes the responsibility of each part clearer. The interface does not need to contain the database queries, and the database code does not need to know how a button is displayed.
+
+The same pattern is used for online discovery. The search screen asks the books provider to load results. The provider calls the books repository, and the repository uses a catalogue service to make the request. When the results arrive, the provider updates its state and the screen displays the books.
+
+\section*{Slide 6 --- Project structure}
+The source code is organized primarily by feature. The main application code is inside the lib directory.
+
+The entry point is main dot dart. It calls runApp and starts the BookQuest application. The app directory contains the application initialization and the router. During initialization, the application prepares the local database, loads the profile state, and makes shared objects available to the rest of the interface.
+
+The router connects route names to screens. The MaterialApp widget receives that route configuration and creates the navigator used to open and close screens. Before showing the main screens, the routing code checks whether there is an active profile.
+
+The core directory contains elements used across the project, including the database, the application theme, and catalogue error types. The features directory contains separate areas for home, books, library, reader, challenges, statistics, and profiles.
+
+Inside a feature, files are grouped according to their role. For example, the library feature has a screen, a provider, a repository, and a model. The model represents a library entry, the screen displays it, the provider manages the current list, and the repository accesses the stored data.
+
+The shared directory contains reusable interface elements, including the bottom navigation, the side menu, and visual widgets. Finally, the Android and iOS directories contain platform-specific project configuration. The folder structure helps developers navigate the code, but the connections are made explicitly through imports and object creation.
+
+\section*{Slide 7 --- Features and interface}
+The main interface uses a bottom navigation bar with five destinations: Home, Discover, My library, Goals, and Settings. There is also a side menu with expandable sections. This provides access to the main destinations as well as features such as statistics and profile switching.
+
+The home screen brings together the user's reading information. It displays the daily reading goal, saved-book and progress information, and recommended books. When a book is marked as currently being read, a card helps the user return to that book. Book covers are presented in horizontal shelves rather than only as text lists.
+
+Discover shows search controls, categories, and book-cover cards. Open Library is used for general book discovery. For free editions, the application uses Gutendex and can fall back to a Project Gutenberg catalogue when the first service fails. The application checks the availability of a supported electronic publication edition before enabling its download.
+
+In the library, users can filter books by reading status and organize them into collections. The reader provides navigation through chapters, bookmarks, and saved progress. The Goals screen displays reading activity for the last seven days, personal goals, points, and badges.
+
+A badge indicates whether it has already been earned. The Details button explains its requirement and point reward. The Points button explains the general point system, including rewards for daily and personal goals.
+
+The visual design uses colors, gradients, shadows, and layered icons to create an impression of depth. Some cards and progress indicators are animated. These effects are visual interface effects rather than a separate three-dimensional engine, and the app considers the device setting for reduced animations.
+
+The purpose of this interface is to make common actions easier to identify. The bottom bar keeps the main destinations visible. Covers make books recognizable, while progress bars make reading activity visible at a glance. The expandable side menu groups additional destinations without placing every action on the home screen.
+
+\section*{Slide 8 --- Data and offline use}
+BookQuest follows a local-first approach. Profiles, saved-book information, reading progress, bookmarks, activity, and settings are kept in a SQLite database on the device.
+
+The database separates shared book information from personal records. A book can have its own catalogue record, while the library table connects that book to a specific profile. This connection allows two profiles on the same installation to have different libraries. When the library is loaded, the application requests the entries associated with the active profile.
+
+Downloaded electronic publication files are not stored inside the database. They are stored as files in private application storage. The database records information such as the relative file path, while other records hold the reading position and bookmarks. This keeps the structured information and the larger file content in appropriate places.
+
+Once a supported book has been downloaded, the reader can open the local file without requesting the book again from the internet. The application also records reading sessions and checkpoints the reading position while the reader is used.
+
+This local approach has limits. Profiles are not password-protected online accounts. There is no built-in cloud synchronization or remote recovery. If the application is uninstalled, its local database and files can be removed, depending on the device and its backups.
+
+The database also uses relationships between records. For instance, a downloaded file and a reading position belong to a particular profile and book. This relationship is important because two readers can use the same installation without their progress being treated as one shared reading position.
+
+\section*{Slide 9 --- Cross-platform development}
+Flutter allows BookQuest to share most of its implementation between Android and iOS. The screens, navigation logic, providers, repositories, and models are written mainly in Dart rather than duplicated for each mobile platform.
+
+However, a shared application still needs platform-specific configuration. On Android, the project uses the Android software development kit and Gradle to build the application. On iOS, it uses the Xcode project and Apple's development tools. The Flutter plugins connect shared Dart code to platform capabilities, such as database access and application file storage.
+
+The interface can adapt to different screen sizes, while keeping the same main features. The project contains additional platform folders, but the current mobile database setup does not establish the web and desktop targets as supported versions of this app.
+
+The data also remains local to each installation. A library created on an Android phone does not automatically appear on an iPhone or a simulator. Sharing code between platforms is different from synchronizing a user's data between devices.
+
+During development, a simulator or emulator can be used to run the application without installing it on a physical phone. Each simulated device has its own application storage. This means a profile and library created on one simulator are separate from those created on another device. This separation is a consequence of the current local storage design.
+
+\section*{Slide 10 --- Limits and future improvements}
+The application depends on third-party catalogues for online discovery and downloads. If the device has no connection, or a catalogue is unavailable, the user may not be able to search or download a new book. Existing library information and compatible downloaded files are intended to remain available locally.
+
+The reader is designed for compatible, reflowable text electronic publication files without digital rights management. It is not a general reader for every document format. For example, it does not support portable document format files, protected books, or every form of fixed-layout electronic publication.
+
+Another limitation is the absence of built-in remote backup or synchronization. Because the information is stored locally, users need to be careful about losing their installation or device. The availability and legal status of a free edition can also depend on the user's location.
+
+Several improvements could be considered. A backup and restore feature would help users preserve their library. Synchronization between devices could be added with an appropriate account and server design. The reader could support more content and offer further accessibility improvements. These are possible future directions, not features that are already implemented.
+
+\section*{Slide 11 --- Conclusion}
+To conclude, BookQuest combines book discovery, personal organization, and offline reading in one Flutter application.
+
+The project uses a feature-based structure and separates the interface, state management, data access, and services. SQLite and private file storage support the local reading experience, while online catalogues supply book information and compatible free editions.
+
+The application demonstrates how one shared mobile codebase can serve Android and iOS while still working with the tools and capabilities of each platform.
+
+Thank you for your attention. I am ready to answer your questions.
+\end{document}

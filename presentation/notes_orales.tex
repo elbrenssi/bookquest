@@ -1,0 +1,86 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{microtype}
+\definecolor{bookblue}{RGB}{25,55,94}
+\titleformat{\section}{\Large\bfseries\color{bookblue}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\linespread{1.15}
+\pagestyle{plain}
+\title{\textbf{BookQuest}\\\large Guide de présentation orale}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\noindent Chaque section correspond à une diapositive. Le texte peut être lu tel quel ou adapté à votre façon de parler.
+
+\section*{Diapo 1 — Introduction}
+Bonjour. Aujourd'hui, je vais vous présenter BookQuest, une application mobile qui permet de découvrir des livres, de les organiser et de les lire directement sur son téléphone.
+
+Je vais expliquer son fonctionnement, les technologies utilisées et la façon dont le projet est organisé.
+
+\section*{Diapo 2 — Le projet}
+L'idée de BookQuest est de réunir plusieurs fonctions utiles à un lecteur dans une seule application. Au lieu de chercher un livre dans un service, puis de le gérer ailleurs, l'utilisateur peut retrouver sa bibliothèque et sa lecture au même endroit.
+
+Il peut enregistrer des livres qui l'intéressent, télécharger certaines éditions gratuites et suivre sa progression. Le projet a été développé avec Flutter pour viser à la fois Android et iOS.
+
+\section*{Diapo 3 — Parcours utilisateur}
+Au premier lancement, l'utilisateur crée un profil local. Depuis l'onglet Discover, il peut chercher un titre ou un auteur, ouvrir une fiche et l'ajouter à sa bibliothèque.
+
+Une fiche de catalogue ne signifie pas forcément que le livre est lisible gratuitement. Pour lire dans l'application, il faut choisir une édition EPUB gratuite et compatible, puis la télécharger. Le bouton Read offline permet ensuite d'ouvrir le fichier, même sans connexion. Les signets et la position de lecture sont conservés sur l'appareil.
+
+\section*{Diapo 4 — Technologies}
+La technologie principale est Flutter, avec le langage Dart et des composants Material. Elle sert à construire l'interface et la logique de l'application pour les deux plateformes mobiles.
+
+Pour gérer l'état de l'interface, j'utilise Provider. Par exemple, lorsqu'un livre est enregistré, le provider recharge la bibliothèque et l'écran se met à jour. Les informations sont conservées avec SQLite, grâce au package sqflite.
+
+Enfin, HTTP permet de communiquer avec les catalogues en ligne. Les bibliothèques archive, XML et HTML servent à ouvrir les EPUB et à en extraire le texte.
+
+\section*{Diapo 5 — Architecture}
+L'architecture sépare le projet en plusieurs couches. En haut, les écrans affichent les informations et permettent à l'utilisateur d'agir. Les providers conservent l'état nécessaire à ces écrans, par exemple la liste des livres et les éventuelles erreurs.
+
+Les repositories centralisent l'accès aux données. Selon l'action demandée, ils travaillent avec la base locale ou avec des services qui communiquent avec les catalogues. Cette organisation permet de modifier une partie du projet plus facilement sans mélanger toute la logique avec l'interface.
+
+\section*{Diapo 6 — Structure du projet}
+Dans le code, le dossier app initialise l'application et définit la navigation entre les écrans. Le dossier core regroupe les éléments transversaux, notamment la base de données et le thème.
+
+Le dossier features est organisé par fonctionnalité : accueil, livres, bibliothèque, lecteur, défis, statistiques et profils. Le dossier shared contient les éléments réutilisables, notamment la navigation, le menu et les icônes en relief. Enfin, android et ios contiennent les configurations natives.
+
+\section*{Diapo 7 — Fonctionnalités et interface}
+La navigation principale se fait avec cinq onglets en bas : Home, Discover, My library, Goals et Settings. Un menu latéral accordéon regroupe aussi l'accès aux livres, aux statistiques et au profil.
+
+L'écran d'accueil affiche les livres enregistrés et, lorsqu'un livre est en cours, une carte pour reprendre sa lecture. La découverte propose des catégories et des couvertures. Open Library sert à rechercher des livres ; Gutendex et Project Gutenberg servent à trouver des éditions EPUB gratuites compatibles.
+
+La bibliothèque permet de gérer les statuts et les collections. Le lecteur propose les chapitres, les signets et la reprise de lecture. Dans Goals, un graphique présente l'activité des sept derniers jours. Les badges indiquent s'ils sont obtenus ; le bouton Details explique leurs conditions et leur récompense en points.
+
+Visuellement, les cartes et les icônes utilisent des dégradés, des ombres et des superpositions pour créer une impression de relief. Des animations accompagnent certaines interactions et progressions ; ces effets prennent en compte le réglage de réduction des animations de l'appareil.
+
+\section*{Diapo 8 — Données et mode hors ligne}
+BookQuest suit une approche locale : les profils, les livres enregistrés et la progression sont stockés sur l'appareil dans une base SQLite. Chaque bibliothèque est liée à un profil ; deux profils sur le même appareil peuvent donc avoir des listes différentes.
+
+Les fichiers EPUB sont stockés séparément dans l'espace privé de l'application ; la base conserve notamment leur chemin et la progression. Une fois un livre compatible téléchargé, on peut le lire sans connexion. Il n'y a pas de synchronisation distante : supprimer l'application peut entraîner la perte des données locales. Les profils locaux ne sont pas des comptes protégés par mot de passe.
+
+\section*{Diapo 9 — Développement multiplateforme}
+Flutter permet de partager l'essentiel du code entre Android et iOS : les écrans, les modèles et la logique métier sont communs. Cela évite de développer entièrement deux applications séparées.
+
+Il reste néanmoins des éléments propres à chaque plateforme. Android utilise notamment Gradle et le SDK Android ; iOS utilise le projet Xcode. Les données sont locales à chaque installation : une bibliothèque créée sur Android n'est pas automatiquement transférée sur iOS. Les dossiers Web et bureau existent dans le projet, mais la configuration SQLite actuelle ne les prend pas en charge comme cibles de l'application.
+
+\section*{Diapo 10 — Limites et perspectives}
+La recherche et le téléchargement dépendent d'une connexion Internet et de la disponibilité des catalogues. Le lecteur prend en charge des EPUB texte compatibles sans DRM, mais pas les PDF ni tous les types d'EPUB.
+
+Pour améliorer le projet, on pourrait ajouter une fonction de sauvegarde et de restauration, puis étudier une synchronisation entre appareils. On pourrait aussi enrichir le lecteur et améliorer l'accessibilité.
+
+\section*{Diapo 11 — Conclusion}
+Pour conclure, BookQuest réunit la recherche de livres, la gestion d'une bibliothèque et la lecture dans une application Flutter. Son fonctionnement local permet de conserver les données et de lire les livres téléchargés même sans connexion.
+
+Merci pour votre attention. Je suis prêt à répondre à vos questions.
+\end{document}

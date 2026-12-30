@@ -1,0 +1,121 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usetheme{Madrid}
+\definecolor{bookblue}{RGB}{25,55,94}
+\definecolor{bookteal}{RGB}{0,125,130}
+\setbeamercolor{structure}{fg=bookblue}
+\setbeamercolor{frametitle}{bg=bookblue,fg=white}
+\setbeamercolor{title}{bg=bookblue,fg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\title{BookQuest}
+\subtitle{Application mobile de découverte et de lecture}
+\author{ELBRENSSI REDA}
+\institute{ESIAI \quad | \quad GIIA5\\Module : Développement mobile}
+\date{}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Le projet}
+\begin{itemize}
+\item Découvrir des livres et organiser sa bibliothèque personnelle.
+\item Télécharger et lire des EPUB compatibles hors ligne.
+\item Suivre sa progression et ses objectifs de lecture.
+\item Application mobile construite avec Flutter.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Parcours utilisateur}
+\begin{enumerate}
+\item Créer ou sélectionner un profil local.
+\item Découvrir un livre et l'enregistrer dans sa bibliothèque.
+\item Télécharger une édition EPUB gratuite et compatible.
+\item Lire hors ligne et retrouver sa progression.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Technologies}
+\begin{itemize}
+\item \textbf{Flutter / Dart et Material} : interface et logique mobile.
+\item \textbf{Provider} : état partagé et mise à jour des écrans.
+\item \textbf{SQLite / sqflite} : stockage local structuré.
+\item \textbf{HTTP} : accès aux catalogues en ligne.
+\item \textbf{Archive, XML, HTML} : traitement des EPUB.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Architecture}
+\centering
+\begin{tikzpicture}[node distance=0.55cm,every node/.style={font=\small},box/.style={draw=bookblue,rounded corners,fill=blue!5,minimum width=5cm,minimum height=0.6cm},arrow/.style={-{Stealth},thick,draw=bookteal}]
+\node[box] (ui) {Écrans et widgets};
+\node[box,below=of ui] (provider) {Providers : état de l'application};
+\node[box,below=of provider] (repo) {Repositories et services};
+\node[box,below left=of repo,xshift=-0.4cm] (local) {SQLite et fichiers locaux};
+\node[box,below right=of repo,xshift=0.4cm] (api) {Catalogues en ligne};
+\draw[arrow] (ui) -- (provider); \draw[arrow] (provider) -- (repo);
+\draw[arrow] (repo) -- (local); \draw[arrow] (repo) -- (api);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Structure du projet}
+\begin{itemize}
+\item \texttt{app/} : démarrage et navigation.
+\item \texttt{core/} : base de données, thème et erreurs.
+\item \texttt{features/} : accueil, livres, bibliothèque, lecteur, défis, statistiques et profil.
+\item \texttt{shared/} : navigation, menu et composants visuels.
+\item \texttt{android/} et \texttt{ios/} : configurations natives.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Fonctionnalités et interface}
+\begin{itemize}
+\item \textbf{Navigation} : onglets en bas et menu latéral accordéon.
+\item \textbf{Découverte} : catégories et cartes de couvertures.
+\item \textbf{Bibliothèque et lecteur} : collections, signets et reprise.
+\item \textbf{Suivi} : graphique hebdomadaire, défis, badges et points.
+\item \textbf{Design} : relief simulé, ombres et animations discrètes.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Données et mode hors ligne}
+\begin{itemize}
+\item Profils, livres et progression stockés localement avec SQLite.
+\item EPUB téléchargés dans le stockage privé de l'application.
+\item Chaque profil possède sa propre bibliothèque locale.
+\item Aucun compte distant ni synchronisation entre appareils.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Développement multiplateforme}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Code partagé}
+\begin{itemize}
+\item Interface Flutter et logique Dart.
+\item Fonctionnalités communes à Android et iOS.
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Adaptation native}
+\begin{itemize}
+\item Android : Gradle et SDK Android.
+\item iOS : Xcode et simulateur iOS.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Limites et perspectives}
+\begin{itemize}
+\item Internet nécessaire pour la recherche et le téléchargement.
+\item Lecteur limité aux EPUB texte compatibles, sans DRM.
+\item Pas de sauvegarde ni de synchronisation distantes intégrées.
+\item Perspectives : sauvegarde, synchronisation et accessibilité.
+\end{itemize}
+\end{frame}
+
+\begin{frame}\centering\Huge Merci pour votre attention\\[0.6em]\large Questions ?\end{frame}
+\end{document}
