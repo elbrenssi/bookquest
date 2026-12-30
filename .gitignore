@@ -64,3 +64,4 @@ simulator_screenshot_*.png
 *.p12
 *.p8
 *.mobileprovision
+/LARAVEL_STARTER_PLAN.md
